@@ -1,0 +1,9 @@
+# Ensures the Maven wrapper shell script always uses LF (Line Feed / Unix-style) line endings,
+# regardless of the OS used to check it out.
+# This matters because "mvnw" is a shell script — if it gets CRLF (Windows-style) line endings,
+# it can fail to execute properly on Linux/Mac systems (common error: "bad interpreter" or "\r command not found").
+/mvnw text eol=lf
+
+# Ensures all .cmd files (Windows batch/command scripts, e.g. mvnw.cmd) always use CRLF (Carriage Return + Line Feed)
+# line endings, since that's the native line-ending format Windows expects for batch scripts.
+*.cmd text eol=crlf

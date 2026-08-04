@@ -10,11 +10,19 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.util.Set;
 
+/**
+ *          
+ * ContentResponse
+ */
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class ContentResponse {
+
+    /**
+     * ContentResponse
+     */
     private Long id;
     private String title;
     private String description;

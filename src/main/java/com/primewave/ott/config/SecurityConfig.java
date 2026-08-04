@@ -59,6 +59,8 @@ public class SecurityConfig {
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/api/webhook/**").permitAll()  
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/subscriptions/plans").permitAll() 
+                .requestMatchers("/api/playback/**").hasAnyRole("VIEWER", "ADMIN")
                 .anyRequest().authenticated()
             )
             .authenticationProvider(authenticationProvider())

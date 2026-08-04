@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import com.primewave.ott.common.response.ApiResponse;
 
+
 @RestController
 @RequestMapping("/api/catalog/**")
 public class CatalogtestController {
@@ -15,8 +16,7 @@ public class CatalogtestController {
     public ResponseEntity<ApiResponse<String>> test() {
         
         String test = "Test successful";
-        ApiResponse<String> response = new ApiResponse<>(true, test, "Catalog Controller Initialized Successfully");
+        ApiResponse<String> response = new ApiResponse<>(true, test, "Subscription Controller Initialized Successfully");
         return new ResponseEntity<>(response, HttpStatus.OK);
-    }
-  
+    } 
 }

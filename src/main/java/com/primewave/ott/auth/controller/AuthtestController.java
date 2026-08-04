@@ -10,13 +10,12 @@ import com.primewave.ott.common.response.ApiResponse;
 @RestController
 @RequestMapping("/api/auth/**")
 public class AuthtestController {
-
+    
     @GetMapping("/test")
     public ResponseEntity<ApiResponse<String>> test() {
         
         String test = "Test successful";
-        ApiResponse<String> response = new ApiResponse<>(true, test, "Authentication Controller Initialized Successfully");
+        ApiResponse<String> response = new ApiResponse<>(true, test, "Playback Controller Initialized Successfully");
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
-  
 }

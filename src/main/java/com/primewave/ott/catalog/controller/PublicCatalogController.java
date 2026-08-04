@@ -34,15 +34,31 @@ public class PublicCatalogController {
     // Service dependency for season/episode-related operations
     private final SeasonEpisodeService seasonEpisodeService;
 
-    // Handles HTTP GET requests to fetch the list of all available genres (public-facing)
+    /**
+     * Retrieves all genres.
+     *
+     * @return {@code 200 OK} {@link ResponseEntity} containing an 
+     *                        {@link ApiResponse} with the list of genres.
+     */
     @GetMapping("/genres")
     public ResponseEntity<ApiResponse<List<GenreResponse>>> getGenres() {
-        // Delegates to GenreService to retrieve all genres, wraps result in a success ApiResponse (HTTP 200)
         return ResponseEntity.ok(ApiResponse.success("Genres fetched", genreService.getAll()));
     }
 
-    // Handles HTTP GET requests to browse/search the catalog with optional filters and pagination
-    // All filter parameters are optional; page/size have defaults for pagination
+    /**
+     * retrieves a paginated list of content items based on optional filters: type, genre, and keyword.
+     * 
+     * @param type Optional filter by content type (e.g., MOVIE, SERIES)
+     * @param genreId Optional filter by genre id
+     * @apiNote This endpoint supports pagination through the page and size query parameters.
+     * @param keyword Optional keyword for search/filtering (e.g., title match)
+     * @param page Zero-based page index, defaults to first page (0)
+     * @param size Number of items per page, defaults to 20
+     * 
+     * @return {@code 200 OK} {@link ResponseEntity} containing an 
+     *                        {@link ApiResponse} with the paginated list of content items matching the filters.
+     * 
+     */
     @GetMapping("/browse")
     public ResponseEntity<ApiResponse<Page<ContentResponse>>> browse(
         // Optional filter by content type (e.g., MOVIE, SERIES)
@@ -64,17 +80,25 @@ public class PublicCatalogController {
         return ResponseEntity.ok(ApiResponse.success("Catalog fetched", result));
     }
 
-    // Handles HTTP GET requests to fetch a single published content item by its id
+    /**
+     *          
+     * @param id 
+     * @return {@code 200 OK} {@link ResponseEntity} containing an 
+     *                        {@link ApiResponse} with the paginated list of content items matching the filters.
+     */
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<ContentResponse>> getById(@org.springframework.web.bind.annotation.PathVariable Long id) {
-        // Delegates to ContentService to fetch only published content (public visibility), wraps in success ApiResponse (HTTP 200)
         return ResponseEntity.ok(ApiResponse.success("Content fetched", contentService.getPublishedById(id)));
     }
 
-    // Handles HTTP GET requests to fetch all seasons belonging to a given content item (e.g., a series)
+    /**
+     * 
+     * @param contentId
+     * @return {@code 200 OK} {@link ResponseEntity} containing an
+     *                        {@link ApiResponse} with the list of seasons for the given content.
+     */
     @GetMapping("/{contentId}/seasons")
     public ResponseEntity<ApiResponse<List<SeasonResponse>>> getSeasons(@org.springframework.web.bind.annotation.PathVariable Long contentId) {
-        // Delegates to SeasonEpisodeService to fetch all seasons for the given content id, wraps in success ApiResponse (HTTP 200)
         return ResponseEntity.ok(ApiResponse.success("Seasons fetched", seasonEpisodeService.getSeasonsForContent(contentId)));
     }
 }

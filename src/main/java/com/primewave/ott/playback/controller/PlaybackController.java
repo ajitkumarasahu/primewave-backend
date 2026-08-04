@@ -48,8 +48,8 @@ public class PlaybackController {
     public ResponseEntity<ApiResponse<List<WatchHistoryResponse>>> getContinueWatching(
             @AuthenticationPrincipal User user) {
         return ResponseEntity.ok(
-                ApiResponse.success("Continue watching fetched successfully",
-                        watchHistoryService.getContinueWatching(user.getId()))
+            ApiResponse.success("Continue watching fetched successfully",
+            watchHistoryService.getContinueWatching(user.getId()))
         );
     }
 
@@ -60,8 +60,8 @@ public class PlaybackController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
         return ResponseEntity.ok(
-                ApiResponse.success("Watch history fetched successfully",
-                        watchHistoryService.getFullHistory(user.getId(), PageRequest.of(page, size)))
+            ApiResponse.success("Watch history fetched successfully",
+            watchHistoryService.getFullHistory(user.getId(), PageRequest.of(page, size)))
         );
     }
 }

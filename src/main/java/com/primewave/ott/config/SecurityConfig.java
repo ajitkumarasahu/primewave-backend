@@ -61,6 +61,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/subscriptions/plans").permitAll() 
                 .requestMatchers("/api/playback/**").hasAnyRole("VIEWER", "ADMIN")
+                .requestMatchers("/api/notifications/**").hasAnyRole("VIEWER", "ADMIN") // ← add
                 .anyRequest().authenticated()
             )
             .authenticationProvider(authenticationProvider())

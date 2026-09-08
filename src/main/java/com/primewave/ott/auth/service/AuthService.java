@@ -42,17 +42,17 @@ public class AuthService {
 
         User saved = userRepository.save(user);
 
-        String accessToken = jwtService.generateAccessToken(saved);
-        String refreshToken = jwtService.generateRefreshToken(saved);
-
-        return buildAuthResponse(saved, accessToken, refreshToken);
+        // String accessToken = jwtService.generateAccessToken(saved);
+        // String refreshToken = jwtService.generateRefreshToken(saved);
+        // return buildAuthResponse(saved, accessToken, refreshToken);
+        return buildAuthResponse(saved, null, null);
     }
 
     /**
      * Authenticates credentials via Spring Security's AuthenticationManager,
      * then looks up the user and issues fresh tokens.
      */
-    public AuthResponse login(LoginRequest request) {
+    public LoginResponse login(LoginRequest request) {
         authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
         );
@@ -63,14 +63,18 @@ public class AuthService {
         String accessToken = jwtService.generateAccessToken(user);
         String refreshToken = jwtService.generateRefreshToken(user);
 
-        return buildAuthResponse(user, accessToken, refreshToken);
+        return LoginResponse.builder()
+            .accessToken(accessToken)
+            .refreshToken(refreshToken)
+            .tokenType("Bearer")
+        .build();
     }
 
     /**
      * Validates a refresh token and, if valid, issues a new access/refresh
      * token pair for the associated user.
      */
-    public AuthResponse refresh(RefreshTokenRequest request) {
+    public LoginResponse refresh(RefreshTokenRequest request) {
         String email = jwtService.extractEmail(request.getRefreshToken());
 
         User user = userRepository.findByEmail(email)
@@ -83,19 +87,18 @@ public class AuthService {
         String newAccessToken = jwtService.generateAccessToken(user);
         String newRefreshToken = jwtService.generateRefreshToken(user);
 
-        return buildAuthResponse(user, newAccessToken, newRefreshToken);
+        return LoginResponse.builder()
+            .accessToken(newAccessToken)
+            .refreshToken(newRefreshToken)
+            .tokenType("Bearer")
+        .build();
     }
 
     /** Assembles the standard auth response payload for a given user and token pair. */
     private AuthResponse buildAuthResponse(User user, String accessToken, String refreshToken) {
         return AuthResponse.builder()
-            .accessToken(accessToken)
-            .refreshToken(refreshToken)
-            .tokenType("Bearer")
-            .userId(user.getId())
             .email(user.getEmail())
             .name(user.getName())
-            .role(user.getRole().name())
-            .build();
+        .build();
     }
 }

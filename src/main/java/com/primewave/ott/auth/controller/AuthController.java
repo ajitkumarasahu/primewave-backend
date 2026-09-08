@@ -52,8 +52,8 @@ public class AuthController {
      *         the issued auth tokens, wrapped in a success {@link ApiResponse}
      */
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody LoginRequest request) {
-        AuthResponse response = authService.login(request);
+    public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest request) {
+        LoginResponse response = authService.login(request);
         return ResponseEntity.ok(ApiResponse.success("Login successful", response));
     }
 
@@ -62,12 +62,12 @@ public class AuthController {
      * valid existing refresh token.
      *
      * @param request the refresh token payload (validated via {@code @Valid})
-     * @return {@code 200 OK} with an {@link AuthResponse} containing
+     * @return {@code 200 OK} with an {@link LoginResponse} containing
      *         the refreshed tokens, wrapped in a success {@link ApiResponse}
      */
     @PostMapping("/refresh")
-    public ResponseEntity<ApiResponse<AuthResponse>> refresh(@Valid @RequestBody RefreshTokenRequest request) {
-        AuthResponse response = authService.refresh(request);
+    public ResponseEntity<ApiResponse<LoginResponse>> refresh(@Valid @RequestBody RefreshTokenRequest request) {
+        LoginResponse response = authService.refresh(request);
         return ResponseEntity.ok(ApiResponse.success("Token refreshed", response));
     }
 }

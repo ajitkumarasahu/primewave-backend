@@ -31,16 +31,16 @@ import lombok.NoArgsConstructor;
 public class AuthResponse {
 
     /** JWT access token used to authenticate subsequent API requests. */
-    private String accessToken;
+    //private String accessToken;
 
     /** JWT refresh token used to obtain a new access token once it expires. */
-    private String refreshToken;
+    //private String refreshToken;
 
     /** Type of the token, e.g. {@code "Bearer"}, for use in the Authorization header. */
-    private String tokenType;
+    //private String tokenType;
 
     /** Unique identifier of the authenticated user. */
-    private Long userId;
+    //private Long userId;
 
     /** Email address of the authenticated user. */
     private String email;
@@ -49,5 +49,5 @@ public class AuthResponse {
     private String name;
 
     /** Role assigned to the user (e.g. {@code "USER"}, {@code "ADMIN"}), used for authorization. */
-    private String role;
+    //private String role;
 }
